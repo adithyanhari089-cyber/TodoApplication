@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    body {
+        background-color: #f0f2f5; /* Facebook light gray background */
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    h1 {
+        color: #1877f2;
+        font-weight: bold;
+    }
+    p.lead {
+        color: #1c1e21;
+    }
+    .btn-primary {
+        background-color: #1877f2;
+        border-color: #1877f2;
+        font-weight: 600;
+        border-radius: 6px;
+    }
+    .btn-primary:hover {
+        background-color: #166fe5;
+        border-color: #166fe5;
+    }
+    .btn-success {
+        background-color:black; /* Facebook green for login */
+        border-color:white;
+        font-weight: 600;
+        border-radius: 6px;
+    }
+    .btn-success:hover {
+        background-color:green;
+        border-color: #36a420;
+    }
+    .btn-warning {
+        background-color: rgb(62, 153, 213); /* Custom warm yellow for signup */
+        border-color: white;
+        font-weight: 600;
+        border-radius: 6px;
+    }
+    .btn-warning:hover {
+        background-color: #7d70a2;
+        border-color: #bec7d3;
+    }
+    .text-center {
+        background-color: #f0f2f5(50, 134, 224);
+        padding: 50px;
+        margin: 50px auto;
+        max-width: 600px;
+        border-radius: 10px;
+        box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    }
+</style>
+
+<div class="text-center">
+    <h1>Welcome to ToDo App</h1>
+    <p class="lead">Manage your tasks effectively with authentication and simple UI.</p>
+    {% if user.is_authenticated %}
+        <a href="{% url 'task_list' %}" class="btn btn-primary btn-lg">View My Tasks</a>
+    {% else %}
+        <a href="{% url 'login' %}" class="btn btn-success btn-lg">Login</a>
+        <a href="{% url 'signup' %}" class="btn btn-warning btn-lg">Signup</a>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    body {
+        background-color: #f0f2f5; /* Facebook light gray */
+        font-family: Helvetica, Arial, sans-serif;
+    }
+    .task-card {
+        background: #fff;
+        padding: 30px;
+        margin: 60px auto;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        max-width: 600px;
+    }
+    h2 {
+        color: #1877f2; /* Facebook blue */
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .btn-primary {
+        background-color: #1877f2; /* Facebook blue */
+        border-color: #1877f2;
+        font-weight: 600;
+        border-radius: 6px;
+        padding: 8px 16px;
+    }
+    .btn-primary:hover {
+        background-color: #166fe5;
+        border-color: #166fe5;
+    }
+    .btn-secondary {
+        background-color: #e4e6eb; /* Facebook gray */
+        border-color: #e4e6eb;
+        color: #050505;
+        font-weight: 600;
+        border-radius: 6px;
+        padding: 8px 16px;
+        margin-left: 10px;
+    }
+    .btn-secondary:hover {
+        background-color: #d8dadf;
+        border-color: #d8dadf;
+    }
+</style>
+
+<div class="task-card">
+    <h2>{% if form.instance.pk %}Edit Task{% else %}Add Task{% endif %}</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a href="{% url 'task_list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}
+

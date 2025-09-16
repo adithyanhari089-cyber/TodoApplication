@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    body {
+        background-color: #f0f2f5; /* Facebook light gray */
+        font-family: Helvetica, Arial, sans-serif;
+    }
+    .task-card {
+        background: #fff;
+        padding: 20px;
+        margin: 40px auto;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        max-width: 700px;
+    }
+    h2 {
+        color: #1877f2; /* Facebook blue */
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+    .btn-primary {
+        background-color: #1877f2; /* Facebook blue */
+        border-color: #1877f2;
+        font-weight: 600;
+        border-radius: 6px;
+    }
+    .btn-primary:hover {
+        background-color: #166fe5;
+        border-color: #166fe5;
+    }
+    .list-group-item {
+        border: none;
+        border-bottom: 1px solid #ddd;
+        padding: 15px 10px;
+    }
+    .badge.bg-success {
+        background-color: #42b72a !important; /* Facebook green */
+    }
+    .badge.bg-secondary {
+        background-color: #e4e6eb !important; /* Facebook gray */
+        color: #050505;
+    }
+    .btn-warning {
+        background-color: #f7b928;
+        border-color: #f7b928;
+        font-weight: 600;
+        border-radius: 6px;
+    }
+    .btn-warning:hover {
+        background-color: #e0a821;
+        border-color: #e0a821;
+    }
+    .btn-danger {
+        background-color: #e41e3f; /* Facebook red tone */
+        border-color: #e41e3f;
+        font-weight: 600;
+        border-radius: 6px;
+    }
+    .btn-danger:hover {
+        background-color: #c91033;
+        border-color: #c91033;
+    }
+</style>
+
+<div class="task-card">
+    <h2>Your Tasks</h2>
+    <a href="{% url 'task-create' %}" class="btn btn-primary mb-3">Add Task</a>
+    <ul class="list-group">
+        {% for task in tasks %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                    <strong>{{ task.Title }}</strong><br>
+                    <small class="text-muted">{{ task.Description }}</small>
+                    {% if task.Completed %}
+                        <span class="badge bg-success">Done</span>
+                    {% else %}
+                        <span class="badge bg-secondary">Pending</span>
+                    {% endif %}
+                </div>
+                <div>
+                    <a href="{% url 'task-update' task.pk %}" class="btn btn-sm btn-warning">Edit</a>
+                    <a href="{% url 'task-delete' task.pk %}" class="btn btn-sm btn-danger">Delete</a>
+                </div>
+            </li>
+        {% empty %}
+            <li class="list-group-item">No tasks found.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

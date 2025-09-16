@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    body {
+        background-color: #f0f2f5; /* Facebook light gray */
+        font-family: Helvetica, Arial, sans-serif;
+    }
+    .register-card {
+        background: #fff;
+        padding: 30px;
+        margin: 60px auto;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        max-width: 500px;
+    }
+    h2 {
+        color: #1877f2; /* Facebook blue */
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .btn-primary {
+        background-color: #1877f2; /* Facebook blue */
+        border-color: #1877f2;
+        font-weight: 600;
+        border-radius: 6px;
+        width: 100%;
+        padding: 10px;
+    }
+    .btn-primary:hover {
+        background-color: #166fe5;
+        border-color: #166fe5;
+    }
+</style>
+
+<div class="register-card">
+    <h2>Create Account</h2>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-primary">Register</button>
+    </form>
+</div>
+{% endblock %}
